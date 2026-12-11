@@ -1,0 +1,269 @@
+/* z-index 35: just under the invitation cover (40) */
+.hi-root {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+}
+.hi-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #8c2440 0%,
+    #561222 45%,
+    #2b0712 100%
+  );
+}
+.hi-light {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe6a8;
+  box-shadow: 0 0 12px 4px rgba(255, 210, 110, 0.55);
+  animation: hi-twinkle 3s ease-in-out infinite;
+}
+
+.hi-stage {
+  --w: min(43vw, 300px, 50vh); /* groom & bride */
+  --cw: min(78vw, 380px, 50vh); /* couple picture */
+  position: absolute;
+  inset: 0;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+.hi-person {
+  position: absolute;
+  top: calc(50% - var(--w) * 0.72);
+  width: var(--w);
+  height: calc(var(--w) * 1.333);
+  transform-style: preserve-3d;
+}
+.hi-person--left {
+  right: 50%;
+}
+.hi-person--right {
+  left: 50%;
+}
+
+.hi-portrait {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: hi-float 3.2s ease-in-out infinite;
+}
+.hi-back {
+  position: absolute;
+  inset: -3%;
+  border-radius: 12%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 120, 0.55),
+    rgba(212, 175, 55, 0.15) 70%
+  );
+  transform: translateZ(-40px) rotate(4deg);
+}
+.hi-picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9%;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.45);
+}
+.hi-picture img,
+.hi-couple img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.hi-frame {
+  position: absolute;
+  inset: 5%;
+  border: 1.5px solid #f3e5c8;
+  border-radius: 8%;
+  transform: translateZ(35px);
+  pointer-events: none;
+}
+.hi-plate {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -8%;
+  padding: 6px 4px 8px;
+  border-radius: 999px;
+  text-align: center;
+  background: #fffdf8;
+  border: 2px solid #d4af37;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+  transform: translateZ(70px);
+}
+.hi-plate strong {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: calc(var(--w) * 0.125);
+  line-height: 1.15;
+  color: #7d1e34;
+}
+.hi-plate small {
+  display: block;
+  font-size: max(8px, calc(var(--w) * 0.038));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8e6f18;
+  font-weight: 700;
+}
+
+.hi-center {
+  position: absolute;
+  left: calc(50% - var(--cw) / 2);
+  top: calc(50% - var(--cw) * 0.72);
+  width: var(--cw);
+  perspective: 1300px;
+}
+.hi-couple {
+  position: relative;
+  width: 100%;
+  height: calc(var(--cw) * 1.333);
+  overflow: hidden;
+  border-radius: 7%;
+  transform-origin: 50% 37.5%;
+  box-shadow:
+    0 0 0 3px #d4af37,
+    0 0 60px rgba(255, 205, 100, 0.55);
+}
+
+.hi-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 245, 215, 0.45) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  animation: hi-shine 2.4s ease-in-out 0.8s infinite;
+}
+
+.hi-floor {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--w) * 0.88);
+  width: calc(var(--w) * 3);
+  aspect-ratio: 1;
+  margin: calc(var(--w) * -1.5) 0 0 calc(var(--w) * -1.5);
+  transform: rotateX(78deg);
+  pointer-events: none;
+}
+.hi-floor span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(223, 190, 118, 0.7);
+  background: repeating-conic-gradient(
+    rgba(223, 190, 118, 0.28) 0 6deg,
+    transparent 6deg 15deg
+  );
+  animation: hi-spin 14s linear infinite;
+}
+
+.hi-burst {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.hi-burst span {
+  position: absolute;
+  margin: -9px;
+}
+.hi-burst svg {
+  width: 18px;
+  height: 18px;
+}
+.hi-gold {
+  color: #f3d27a;
+  fill: #f3d27a;
+}
+.hi-maroon {
+  color: #ff9db5;
+  fill: #ff9db5;
+}
+
+.hi-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + var(--cw) * 0.66);
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(1.5rem, 6.5vw, 2.5rem);
+  color: #f7e7ce;
+}
+
+.hi-skip {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f7e7ce;
+  border: 1px solid rgba(223, 190, 118, 0.7);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes hi-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotateX(5deg);
+  }
+}
+@keyframes hi-shine {
+  0% {
+    transform: translateX(-130%);
+  }
+  55%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes hi-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes hi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* name tags fade before the two cards cross */
+.hi-plate {
+  transition: opacity 0.25s;
+}
+.hi-root--close .hi-plate {
+  opacity: 0;
+}

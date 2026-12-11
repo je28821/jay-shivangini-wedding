@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF6F0;
+    color: #3D3A37;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom scrollbar for luxury aesthetic */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #DFBE76 0%, #B89225 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E6F18;
+}
+
+/* Glassmorphism & Luxury Foil helpers */
+.glass-gold {
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.royal-paper-texture {
+  background-color: #FFFDF8;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(247, 231, 206, 0.38) 0px, transparent 55%),
+    radial-gradient(at 80% 10%, rgba(212, 175, 55, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgba(125, 30, 52, 0.06) 0px, transparent 50%);
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #8E6F18 0%, #D4AF37 35%, #F3E5C8 50%, #B89225 70%, #7A5C12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,308 @@
+.cg-section {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 80px;
+  background:
+    radial-gradient(
+      ellipse at 50% 68%,
+      rgba(212, 175, 55, 0.22),
+      transparent 60%
+    ),
+    #faf6f0;
+}
+
+/* ---------- ring ---------- */
+.cg-stage {
+  --w: min(58vw, 300px, 40svh);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(var(--w) * 1.35 + 120px);
+  perspective: 1400px;
+  touch-action: pan-y; /* sideways swipes spin the ring, up/down still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.cg-stage:active {
+  cursor: grabbing;
+}
+.cg-stage:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: -4px;
+}
+.cg-sizer {
+  width: var(--w);
+  height: calc(var(--w) * 1.35);
+  transform-style: preserve-3d;
+}
+.cg-world,
+.cg-item {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.cg-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.cg-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 7px;
+  border-radius: 48% 48% 18px 18px / 22% 22% 18px 18px; /* palace arch */
+  background: linear-gradient(145deg, #f7e7ce, #d4af37 45%, #8e6f18);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cg-face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #8c2440, #470d1f);
+  border: 3px solid #dfbe76;
+}
+.cg-monogram {
+  font-family: "Great Vibes", cursive;
+  font-size: calc(var(--w) * 0.16);
+  color: #f3e5c8;
+}
+.cg-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #faf4e8;
+}
+.cg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+  transition: transform 0.8s ease;
+}
+.cg-card--front:hover img {
+  transform: scale(1.08);
+}
+.cg-shade {
+  position: absolute;
+  inset: 0;
+  background: #2b0712;
+}
+.cg-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 245, 215, 0.45) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+}
+.cg-card--front .cg-sheen {
+  animation: cg-sheen 3.5s ease-in-out 0.4s infinite;
+}
+.cg-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7d1e34;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cg-card--front .cg-zoom {
+  opacity: 1;
+}
+.cg-card:focus-visible .cg-face {
+  outline: 3px solid #7d1e34;
+}
+
+.cg-floor {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%) translateY(18px) rotateX(90deg);
+  pointer-events: none;
+}
+.cg-floor span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(184, 146, 37, 0.6);
+  background:
+    repeating-conic-gradient(
+      rgba(212, 175, 55, 0.2) 0 7.5deg,
+      transparent 7.5deg 15deg
+    ),
+    radial-gradient(
+      circle,
+      transparent 38%,
+      rgba(125, 30, 52, 0.12) 39%,
+      transparent 41%,
+      transparent 58%,
+      rgba(125, 30, 52, 0.12) 59%,
+      transparent 61%
+    );
+  -webkit-mask: radial-gradient(circle, #000 45%, rgba(0, 0, 0, 0.35) 70%);
+  mask: radial-gradient(circle, #000 45%, rgba(0, 0, 0, 0.35) 70%);
+}
+
+/* ---------- caption & controls ---------- */
+.cg-caption {
+  position: relative;
+  z-index: 5;
+  min-height: 68px;
+  padding: 0 20px;
+  text-align: center;
+  perspective: 600px;
+}
+.cg-btn {
+  position: relative;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7d1e34;
+  color: #f7e7ce;
+  border: 1px solid #dfbe76;
+  box-shadow: 0 5px 0 #3d0c18;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.cg-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3d0c18;
+}
+.cg-btn--light {
+  background: #fffdf8;
+  color: #7d1e34;
+  box-shadow: 0 5px 0 #dfbe76;
+}
+
+.cg-filter {
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #fff;
+  color: #561222;
+  border: 1px solid #e3c87e;
+  transition:
+    transform 0.25s,
+    background-color 0.25s;
+}
+.cg-filter:hover {
+  transform: translateY(-3px);
+}
+.cg-filter[aria-pressed="true"] {
+  background: #7d1e34;
+  color: #f7ebcb;
+  box-shadow: 0 8px 16px rgba(78, 15, 30, 0.25);
+}
+
+/* ---------- lightbox ---------- */
+.cg-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 64px 16px 20px;
+  background: rgba(46, 7, 18, 0.95);
+  overflow: hidden;
+}
+.cg-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(900px, 100%);
+  text-align: center;
+  touch-action: none;
+  cursor: grab;
+}
+.cg-figure img {
+  max-width: 100%;
+  max-height: 64vh;
+  max-height: 64svh;
+  border-radius: 18px;
+  border: 3px solid #dfbe76;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.cg-figure figcaption {
+  margin-top: 12px;
+  max-width: 32rem;
+}
+.cg-lb-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cg-lb-btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(223, 190, 118, 0.55);
+  z-index: 2;
+}
+.cg-lb-btn.static {
+  position: static;
+}
+
+@keyframes cg-sheen {
+  0% {
+    transform: translateX(-130%);
+  }
+  55%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cg-card--front .cg-sheen {
+    animation: none;
+  }
+}
+
+/* only the photographs catch taps; the invisible 3D wrappers let them through */
+.cg-sizer,
+.cg-world,
+.cg-item {
+  pointer-events: none;
+}
+.cg-card {
+  pointer-events: auto;
+}

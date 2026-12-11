@@ -1,0 +1,109 @@
+.we-track {
+  --card: min(80vw, 440px);
+  display: flex;
+  align-items: stretch;
+  gap: clamp(8px, 2vw, 24px);
+  margin: 0;
+  padding: 28px calc(50% - var(--card) / 2) 48px;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.we-track::-webkit-scrollbar {
+  display: none;
+}
+.we-track:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: -4px;
+}
+.we-slide {
+  position: relative;
+  flex: 0 0 var(--card);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.we-arrow {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7d1e34;
+  color: #f7e7ce;
+  border: 1px solid #dfbe76;
+  box-shadow: 0 8px 20px rgba(78, 15, 30, 0.25);
+}
+.we-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* 24px tap area around a small dot */
+.we-dot {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.we-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #dfbe76;
+  transition:
+    width 0.35s,
+    background-color 0.35s;
+}
+.we-dot[aria-current="true"] {
+  width: 34px;
+}
+.we-dot[aria-current="true"]::before {
+  width: 26px;
+  background: #7d1e34;
+}
+
+/* Phones: narrower centre card so the previous and next cards peek in */
+@media (max-width: 639px) {
+  .we-track {
+    --card: 68vw;
+    gap: 6px;
+  }
+  .we-slide .group {
+    padding: 18px 14px;
+  }
+  .we-slide h3 {
+    font-size: 1.3rem;
+  }
+  .we-slide h3 + p {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .we-slide .border-y {
+    font-size: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .we-slide .border-y .w-7 {
+    width: 24px;
+    height: 24px;
+  }
+  .we-slide .border-y .gap-3 {
+    gap: 8px;
+  }
+  .we-slide .border-y p {
+    overflow-wrap: anywhere;
+  }
+  .we-slide li {
+    font-size: 11px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
